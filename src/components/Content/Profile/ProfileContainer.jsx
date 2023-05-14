@@ -31,11 +31,12 @@ function withRouter(Component) {
 class ProfileContainer extends React.Component {
 
     componentDidMount() {
-        let profileId = this.props.router.params.profileId
-        if (!profileId) {
-            profileId = 27519;
+        console.log(this.props)
+        let userId = this.props.router.params.profileId;
+        if (!userId) {
+            userId = this.props.authorizedUserId;
         }
-        axios.get(`https://social-network.samuraijs.com/api/1.0/profile/` + profileId)
+        axios.get(`https://social-network.samuraijs.com/api/1.0/profile/` + userId)
             .then(response => {
                 this.props.setUserProfile(response.data);
             });
@@ -46,8 +47,11 @@ class ProfileContainer extends React.Component {
         if (!this.props.isAuth) return <Navigate to='/login' />
 
         return (
-            <div>{console.log(this.props)}
-                <Profile {...this.props} profile={this.props.profile} status={this.props.status} updateStatus={this.props.updateStatus}/>
+            <div>
+                <Profile {...this.props}
+                         profile={this.props.profile}
+                         status={this.props.status}
+                         updateStatus={this.props.updateStatus}/>
             </div>
         )
     }
@@ -56,7 +60,9 @@ class ProfileContainer extends React.Component {
 let mapStateToProps = (state) => ({
 
     profile: state.ProfilePage.profile,
-    status: state.ProfilePage.status
+    status: state.ProfilePage.status,
+    authorizedUserId: state.auth.userId,
+    isAuth: state.auth.isAuth
 
 });
 /*let WithUrlDataContainerComponent = withRouter(ProfileContainer);*/

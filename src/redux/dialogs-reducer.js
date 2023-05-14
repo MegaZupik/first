@@ -1,4 +1,4 @@
-const UPDATE_NEW_MESSAGE_BODY = 'UPDATE-NEW-MESSAGE-BODY';
+
 const SEND_MESSAGE = 'SEND-MESSAGE';
 
 
@@ -19,22 +19,16 @@ const SEND_MESSAGE = 'SEND-MESSAGE';
             {id: 5, name: "Alina"},
             {id: 6, name: "Sveta"}
         ],
-        newMessageBody: '',
+        
     };
 
     const dialogsReducer=(state = initialState, action)=>{
     switch (action.type)
-    {case UPDATE_NEW_MESSAGE_BODY: {
-        return  {...state, newMessageBody : action.body}
-       /* copyState.newMessageBody = action.body;
-        return copyState;*/
-
-    }
-        case SEND_MESSAGE:
-            let body = state.newMessageBody;
+    {case SEND_MESSAGE:
+            let body = action.newMessageBody;
                 return {
                 ...state,
-                newMessageBody: '',
+
                 Messages: [...state.Messages, {id: 6, message: body}]
         };
         default: return state;
@@ -42,8 +36,6 @@ const SEND_MESSAGE = 'SEND-MESSAGE';
 
 }}
 
-export const sendMessageCreator = () => ({type: SEND_MESSAGE});
-export const updateNewMessageBodyCreator = (body) =>
-    ({type: UPDATE_NEW_MESSAGE_BODY, body: body})
+export const sendMessageCreator = (newMessageBody) => ({type: SEND_MESSAGE, newMessageBody})
 
 export default dialogsReducer;

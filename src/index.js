@@ -5,6 +5,8 @@ import './index.css';
 import store from "./redux/redux-store";
 import App from "./App";
 import {Provider} from "react-redux";
+import {BrowserRouter} from "react-router-dom";
+
 
 
 
@@ -20,18 +22,16 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
                  store={store}
                  />*/}
             <Provider store={store}>
+                <BrowserRouter>
                 <App />
+                    </BrowserRouter>
             </Provider>
         </React.StrictMode>
     );
 
 
 
-let x=(y)=>{
-    return (y) ? (console.log(123)):(console.log(555))
 
-};
-x(231);
 window.store = store;
 
 

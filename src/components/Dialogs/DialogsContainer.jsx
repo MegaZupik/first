@@ -1,9 +1,8 @@
-
-import {sendMessageCreator, updateNewMessageBodyCreator} from "../../redux/dialogs-reducer";
 import Dialogs from "./Dialogs";
 import {connect} from "react-redux";
 import {compose} from "redux";
 import {withAuthRedirect} from "../../hoc/withAuthRedirect";
+import {sendMessageCreator} from "../../redux/dialogs-reducer";
 
 
 
@@ -15,11 +14,12 @@ DialogsPage:state.DialogsPage,
 
     }
 }
-let mapDispatchToProps =(dispatch)=>{
-    return{
-        updateNewMessageBody:(body)=>{dispatch(updateNewMessageBodyCreator(body))},
-        SendMessageClick:()=>{dispatch(sendMessageCreator());}
+let mapDispatchToProps =(dispatch)=> {
+    return {
+        sendMessage: (newMessageBody) => {
+            dispatch(sendMessageCreator(newMessageBody));
 
+        }
     }
 }
 export default compose(

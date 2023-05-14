@@ -3,6 +3,8 @@ import s from "./Dialogs.module.css"
 import DialogItem from "./DialogsItem/DialogItem";
 import Message from "./Message/Message";
 import { Navigate } from "react-router-dom";
+import {Field, reduxForm} from "redux-form";
+import AddMessageForm from "./AddMessageForm/AddMessageForm";
 
 
 
@@ -18,13 +20,8 @@ const Dialogs = (props) => {
     let messageElements = state.Messages.map(m => (<Message key={m.id} id={m.id} message={m.message}/>));
     let newMessageBody = state.newMessageBody;
 
-    let onSendMessageClick =()=>{
-    props.SendMessageClick();
-    };
-    let onNewMessageChange =(e)=>{
-
-    let body=e.target.value;
-    props.updateNewMessageBody(body)
+    let addNewMessage = (values) => {
+        props.sendMessage(values.newMessageBody);
     }
 
     if (!props.isAuth) return <Navigate to={"/login"} /> ;
@@ -37,9 +34,9 @@ const Dialogs = (props) => {
             </div>
             <div className={s.Messages}>
                 {<div>{messageElements}</div>}
-                <div><textarea value={newMessageBody} onChange={onNewMessageChange}  placeholder={'Enter Your Message'} ></textarea></div>
-                <div><button onClick={onSendMessageClick}>Send</button></div>
+
             </div>
+            <AddMessageForm onSubmit={addNewMessage} />
         </div>
 
     )
