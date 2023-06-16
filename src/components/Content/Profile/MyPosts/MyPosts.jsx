@@ -26,7 +26,7 @@ let AddNewPostFormRedux = reduxForm({form: "ProfileAddNewPostForm"})(AddNewPostF
 
 
 
-const MyPosts =(props)=>{
+const MyPosts = React.memo(props => {
 
 
     let postsElements = props.PostsData.map(item=>(<Post key={item.id} message={item.message} likesCount={item.likesCount} id={item.id}/>))
@@ -50,7 +50,7 @@ let onAddPost = (values) => {
             </div>
         </div>
     )
-}
+})
 
 
 export default MyPosts;

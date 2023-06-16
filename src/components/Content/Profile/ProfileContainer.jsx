@@ -31,7 +31,7 @@ function withRouter(Component) {
 class ProfileContainer extends React.Component {
 
     componentDidMount() {
-        console.log(this.props)
+
         let userId = this.props.router.params.profileId;
         if (!userId) {
             userId = this.props.authorizedUserId;
@@ -40,6 +40,7 @@ class ProfileContainer extends React.Component {
             .then(response => {
                 this.props.setUserProfile(response.data);
             });
+
     }
 
     render() {

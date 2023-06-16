@@ -5,7 +5,7 @@ const instance = axios.create({
     withCredentials: true,
     baseURL: 'https://social-network.samuraijs.com/api/1.0/',
     headers:     {
-        "API-KEY": "b1775b2f-c3a5-4509-8dc9-90b5629de7c3"
+        "API-KEY": "86223fce-2cd6-4e62-92cc-032e304499ca"
     }
 });
 
@@ -40,8 +40,18 @@ export const profileAPI = {
     },
     updateStatus(status) {
         return instance.put(`profile/status`, { status: status });
-    }
+    },
+
+
 }
+
+axios.get('https://api.opendota.com/api/matches/271145478')
+    .then(response => {
+        console.table(response.data.players.map(el=>el.name));
+    })
+    .catch(error => {
+        console.error(error);
+    });
 
 export const authAPI = {
     me() {
