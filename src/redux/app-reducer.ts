@@ -1,15 +1,18 @@
 import {authAPI} from "../api/api";
 import {stopSubmit} from "redux-form";
-import {getAuthUserData} from "./auth-reducer";
+import {getAuthUserData} from "./auth-reducer.ts";
 
 const INITIALIZED_SUCCESS = 'INITIALIZED_SUCCESS';
 
+export type InitialStateType = {
+    initialized: boolean
+}
 
 let initialState = {
     initialized: false
 };
 
-const appReducer = (state = initialState, action) => {
+const appReducer = (state = initialState, action):InitialStateType => {
     switch (action.type) {
         case INITIALIZED_SUCCESS:
             return {
@@ -22,8 +25,11 @@ const appReducer = (state = initialState, action) => {
     }
 }
 
+type InitializeSuccessActionType ={
+    type: typeof INITIALIZED_SUCCESS
+}
 
-export const initializedSuccess = () => ({type: INITIALIZED_SUCCESS});
+export const initializedSuccess = ():InitializeSuccessActionType => ({type: INITIALIZED_SUCCESS});
 
 export const initializeApp = () => (dispatch) => {
     let promise = dispatch(getAuthUserData());

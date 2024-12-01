@@ -3,7 +3,7 @@ import {Field, reduxForm} from "redux-form";
 import {required} from "../utils/validators/validators";
 import {createField, Input} from "../FormsControls/FormsControls";
 import {connect} from "react-redux";
-import {login} from "../../redux/auth-reducer";
+import {login} from "../../redux/auth-reducer.ts";
 import {Navigate} from "react-router-dom";
 import style from './../FormsControls/FormsControls.module.css'
 

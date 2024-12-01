@@ -11,7 +11,7 @@ import LoginPage from "./components/Login/Login";
 import SideBarContainer from "./components/SideBar/SideBarContainer";
 import {connect} from "react-redux";
 import {compose} from "redux";
-import {initializeApp} from "./redux/app-reducer";
+import {initializeApp} from "./redux/app-reducer.ts";
 import ProfileContainer from "./components/Content/Profile/ProfileContainer";
 
 

@@ -1,5 +1,5 @@
 import React from "react";
-import Post from "../Post/post";
+import Post from "../Post/post.tsx";
 import s from "./MyPosts.module.css";import {Field, reduxForm} from "redux-form";
 import {maxLengthCreator, required} from "../../../utils/validators/validators";
 import {Textarea} from "../../../FormsControls/FormsControls";
