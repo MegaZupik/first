@@ -5,7 +5,7 @@ let Paginator = ({totalUsersCount, pageSize, currentPage, onPageChanged}) => {
     let pagesCount = Math.ceil(totalUsersCount / pageSize);
 
     let pages = [];
-    for (let i = 1; i <= 22; i++) {
+    for (let i = 1; i <= 5; i++) {
         pages.push(i);
     }
 

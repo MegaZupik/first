@@ -5,16 +5,17 @@ const instance = axios.create({
     withCredentials: true,
     baseURL: 'https://social-network.samuraijs.com/api/1.0/',
     headers:     {
-        "API-KEY": "86223fce-2cd6-4e62-92cc-032e304499ca"
+        "API-KEY": "ab83d4e2-1fbd-42cf-95f9-dd1e79222323"
     }
 });
 
 
 export const usersAPI = {
-    getUsers(currentPage = 1, pageSize = 10) {
+    getUsers(currentPage = 0, pageSize = 10) {
         return instance.get(`users?page=${currentPage}&count=${pageSize}`)
             .then(response => {
                 return response.data;
+                console.log(response.data);
             });
 
     },

@@ -15,3 +15,4 @@ import MyPostsContainer from "./MyPosts/MyPostsContainer";
         )
 }
 export default Profile;
+

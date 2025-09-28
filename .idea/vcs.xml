@@ -3,6 +3,8 @@
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/it_learn123" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/react-pizza-v2" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/react-pizza-v2/123/react-pizza-v2" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/social-network" vcs="Git" />
   </component>
 </project>
